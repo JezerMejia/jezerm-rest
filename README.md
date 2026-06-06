@@ -1,42 +1,38 @@
-# sv
+# REST API
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+Este proyecto se hizo con Svelte + SvelteKit, usando únicamente el `fetch` por
+defecto para obtener los datos de un sitio WordPress dado.
 
-## Creating a project
+A pesar de estar construido con SvelteKit, no se usa su funcionalidad de SSR o
+pre-renderizado. El sitio retorna únicamente el HTML y el Javascript a usar,
+realizando las acciones de `fetch` en el cliente/navegador.
 
-If you're seeing this, you've probably already done this step. Congrats!
+## Configuración
 
-```sh
-# create a new project
-npx sv create my-app
+Para que este sitio funcione se necesita añadir la configuración de entorno
+adecuada en el archivo `.env`, por ejemplo:
+
+```env
+PUBLIC_WP_BASE_URL=http://wp-jezerm-rest.local
+PUBLIC_WP_USER=jezerm
+PUBLIC_WP_API_KEY=7vEV s5tW leNg oUHn vT86 tPws
 ```
 
-To recreate this project with the same configuration:
+## Ejecutar en modo desarrollo
 
-```sh
-# recreate this project
-pnpm dlx sv@0.15.4 create --template minimal --types ts --add prettier --install pnpm jezerm-rest
+Para ejecutar el sitio localmente:
+
+```
+pnpm dev --open
 ```
 
-## Developing
+## Compilar
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
+Para crear una compilación del sitio y hostear en cualquier plataforma como
+HTML y Javascript:
 
 ```sh
 npm run build
 ```
 
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+Puedes mostrar el resultado ejecutando `pnpm preview`.
